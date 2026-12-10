@@ -111,10 +111,27 @@ Despues ss nos muestra los procesos activos de nginx y de apache, como se puede 
 
 Por ultimo la peticion web tal como se menciono en server_tokets off, no se muestra la version de este, y al estar activo es quien responde las peticiones no apache.
 
-## Paso 4: Validacion 
+## Paso 4: APACHE y Validaciones 
 
-Pasamos a la maquina virtual donde hacemos pruebas, dentro de esta intentaremos neuvamente peticiones web:
+Lo siguiente a configurar el apache por completo.
+Primero configurar los puertos, como mencionamos Nginx pasara por el 8080 hacia apache2 las peticiones, para ello vamos a la ruta /etc/apache2/ports.conf
 
+Pasamos a la maquina virtual donde hacemos pruebas, dentro de esta intentaremos nuevamente peticiones web:
+![UBUNTU](img/5-APACHEpng)
+Dentro de ese archivo cambiamos a 8080 para que sea el puerto que estara escuchando, guardamos, reiniciamos servicio y pasamos a /etc/apache2/sites-available buscaremos el archivo "000-default.conf"
+Dentro colocaremos la siguiente configuracion
+![UBUNTU](img/5-SITIOS)
+Las directivas quedarian asi
+VirtualHost 127.0.0.1:8080 le indica a apache que las peticiones seran del host local por el puerto 8080
+DocumentRoot coloca la ruta por donde tomara los recursos del sitio que seria /var/www/html
+Las directivas al estar llendo cada vez mas especificas pasamos al directorio que agregamos con DocumentRoot
+Options tiene -Indexes evita que apache muestre todo el contenido automaticamente cuando no encuentra archivo indice y +FollowSymLinks permite seguir enlaces simbolicos.
+Despues los Error.log y Custom.log se encargarian de dirigir hacia donde se guardarian los logs.
+Revisamos configuracion con
+´´´
+apachectl configtest
+´´´
+Nos debe regresar un Ok
 ![UBUNTU](img/6-PETICION_WEB.png)
 
 Nos respondera igual con los datos de la peticion web, despues vamos al navegador y nos arrojara el apache
