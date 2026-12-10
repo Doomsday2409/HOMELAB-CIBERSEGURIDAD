@@ -117,10 +117,10 @@ Lo siguiente a configurar el apache por completo.
 Primero configurar los puertos, como mencionamos Nginx pasara por el 8080 hacia apache2 las peticiones, para ello vamos a la ruta /etc/apache2/ports.conf
 
 Pasamos a la maquina virtual donde hacemos pruebas, dentro de esta intentaremos nuevamente peticiones web:
-![UBUNTU](img/5-APACHEpng)
+![UBUNTU](img/5-APACHE.png)
 Dentro de ese archivo cambiamos a 8080 para que sea el puerto que estara escuchando, guardamos, reiniciamos servicio y pasamos a /etc/apache2/sites-available buscaremos el archivo "000-default.conf"
 Dentro colocaremos la siguiente configuracion
-![UBUNTU](img/5-SITIOS)
+![UBUNTU](img/5-SITIOS.png)
 Las directivas quedarian asi
 VirtualHost 127.0.0.1:8080 le indica a apache que las peticiones seran del host local por el puerto 8080
 DocumentRoot coloca la ruta por donde tomara los recursos del sitio que seria /var/www/html
