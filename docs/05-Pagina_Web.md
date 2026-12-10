@@ -139,9 +139,9 @@ Despues los Error.log y Custom.log se encargarian de dirigir hacia donde se guar
 
 Revisamos configuracion con
 
-´´´
-apachectl configtest
-´´´
+````
+sudo apachectl configtest
+````
 
 Nos debe regresar un Ok
 
@@ -151,7 +151,7 @@ Nos respondera igual con los datos de la peticion web, despues vamos al navegado
 
 
 ![UBUNTU](img/7-PAGINA.png)
-
+(ACLARACION ESTO SOLO ES EJEMPLO DE COMO LEVANTAR EL PROXY, AL ESTAR EN EL MISMO HOST NO MUESTTRA DIVISION REAL DEL DMZ A FUTURO SE MOSTRARA EN DIFERENTE MV)
 ## Paso 5: CERTIFICADOS
 Lo siguiente es añadir SSL para volver mas seguro nuestro sitio.
 Dentro de /etc/nginx creamos el directorio SSL
