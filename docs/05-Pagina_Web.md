@@ -142,11 +142,13 @@ Revisamos configuracion con
 ´´´
 apachectl configtest
 ´´´
+
 Nos debe regresar un Ok
 
 ![UBUNTU](img/6-PETICION_WEB.png)
 
 Nos respondera igual con los datos de la peticion web, despues vamos al navegador y nos arrojara el apache
+
 
 ![UBUNTU](img/7-PAGINA.png)
 
