@@ -11,19 +11,9 @@ Dentro de nuestra GUI, debemos seleccionar nuestro nodo (lexcorp) vamos al apart
 Ahi se nos mostrara los adaptadores de red, que en el apartado pasado contabamos con eth0 en DHCP
 y eth1 estatico
 ![Adaptadores de red ](img/1-Adaptadores_red.png)
-Dentro de network elegimos la opcion Linux Bridge para crear un nuevo puente en total seran 5 nuevos:
-vmbr0: Se usara para WAN y permitir el acceso a internet por medio de PFsense, debemos elegir en bridge port nuestro 
-adaptador eth0.
-Para el resto debemos dejarlos vacios. 
-vmbr1:Lo usaremos como DMZ, ahi alojaremos Ubuntu Server y nuestro servidor apache
+Dentro de network elegimos la opcion Linux Bridge para crear un nuevo puente en total sera 1con el cual crearemos las VLANS.
 
-vmbr2: Usado para administrar nuestros DNS con technitium asi como la BD y los respaldos
-
-vmbr3: SOC, ahi dentro manejaremos las herramientas de seguridad Suricata, Zeek y Wazuh
-
-vmbr4: Nuestra zona de guerra, ahi realizaremos pruebas de ataque con maquina de kali linux
-
-El primer puente en la opcion de puertos eligiremos el adaptador eth0
+Eligiremos el adaptador eth0
 ![Puentes ](img/2-Creacion_puentes1.png)
 ![Puentes ](img/3-Creacion_puentes2.png)
 Editamos el archivo interfaces cambiando el adaptador vmbr0 por DHCP, guardamos los cambios.
