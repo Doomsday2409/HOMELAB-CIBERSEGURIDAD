@@ -29,6 +29,7 @@ El comando ip r muestra las rutas que tenemos en el kernel, incluyendo el gatewa
 siguiente imagen la interfaz coincide con vmbr0
 
 ![Confirmacion ](img/5-confirmacion.png)
+El segundo puente, vmbr1 debemos tenerle marcado VLAN aware y dejar vacios el apartado de puertos, ip y gateway
 
 ## Paso 2: Carga de ISO y creacion maquina virtual pfsense
 Para crear la mv de pfsense debemos descargar su ISO de la version comunidad con el siguiente link
