@@ -96,7 +96,6 @@ A continuacion nos pedira una como LAN, elegiremos la vtnet1
 
 ![WAN](img/14-WAN_LAN.png) 
 
-Para las otras 3 VLAN que configuramos las asignaremos como opcionales, con el fin de tenerlas como subredes aisladas
 ## Paso 5: Configuracion IP
 
 Volviendo al menu principal de pfsense seleccionamos la opcion 2 "Set interface IP address" para asignar direcciones rangos de IP a nuestras interfaces
