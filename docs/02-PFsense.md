@@ -15,7 +15,6 @@ Dentro de network elegimos la opcion Linux Bridge para crear un nuevo puente en 
 
 Eligiremos el adaptador eth0
 ![Puentes ](img/2-Creacion_puentes1.png)
-![Puentes ](img/3-Creacion_puentes2.png)
 Editamos el archivo interfaces cambiando el adaptador vmbr0 por DHCP, guardamos los cambios.
 ![Confirmacion ](img/4-Interfaces.png)
 Dentro de la linea de comandos 
