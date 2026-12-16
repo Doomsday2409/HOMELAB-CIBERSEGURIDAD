@@ -103,9 +103,6 @@ Veremos las opciones de interfaces que tenemos apra configurar, nos preguntara s
 
 ![WAN](img/15-asignar_ips.png)
 
-Configuradas todas las IP nos aparecera algo como esto
-
-![WAN](img/16-ip_lab.png) 
 
 ## Paso 6: Maquina de prueba
 Antes de pasar a levantar servicios debemos verificar que la configuracion de las interfaces es correcta y nos permite comunicacion.
