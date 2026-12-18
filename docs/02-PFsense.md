@@ -4,7 +4,7 @@ como firewall, enrutador y puerta de enlace de alta seguridad.
 ## Objetivos
 - Creacion de puentes de red para las distintas MV, pfsense y poder dividir las redes
 - Subir ISO de pfsense y crear MV
-- Aplicar política de denegación por defecto entre zonas con reglas de pfSense
+
 
 ## Paso 1: Creacion de puente de red
 Dentro de nuestra GUI, debemos seleccionar nuestro nodo (lexcorp) vamos al apartado **Network** 
