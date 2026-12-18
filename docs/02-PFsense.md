@@ -10,6 +10,7 @@ Dentro de nuestra GUI, debemos seleccionar nuestro nodo (lexcorp) vamos al apart
 Ahi se nos mostrara los adaptadores de red, que en el apartado pasado contabamos con eth0 en DHCP
 y eth1 estatico
 ![Adaptadores de red ](img/1-Adaptadores_red.png)
+
 Dentro de network elegimos la opcion Linux Bridge para crear un nuevo puente en total seran 2, el segundo sera con el cual crearemos las VLANS.
 
 Eligiremos el adaptador eth0, ete funciona como adaptador que conecta bridge con el WAN
