@@ -30,7 +30,7 @@ siguiente imagen la interfaz coincide con vmbr0
 
 ![Confirmacion ](img/5-confirmacion.png)
 
-El segundo puente, vmbr1 debemos tenerle marcado VLAN aware y dejar vacios el apartado de puertos, ip y gateway
+
 
 ## Paso 2: Carga de ISO y creacion maquina virtual pfsense
 Para crear la mv de pfsense debemos descargar su ISO de la version comunidad con el siguiente link
@@ -83,7 +83,7 @@ Con la maquina apagada, seleccionamos el apartado **hardware**, luego **add** y 
 
 ![WAN](img/12-Nuevo_Adaptador.png) 
 
-Debemos desmarcar la casilla de **Firewall** y elegir modelo VirtIO
+El segundo puente, vmbr1 debemos tenerle marcado VLAN aware y dejar vacios el apartado de puertos, ip y gateway
 
 ## Paso 4: configuracion Interfaces:
 Despues de haber añadido las interfaces de red encendemos la maquina virtual de pfsense, nos va a mostrar un menu con varias opciones, elegimos la opcion 1 "Assign Interfaces" para 
