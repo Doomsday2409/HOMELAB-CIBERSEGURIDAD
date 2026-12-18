@@ -3,9 +3,8 @@ pfSense es un sistema operativo de red de código abierto basado en FreeBSD, dis
 como firewall, enrutador y puerta de enlace de alta seguridad.
 ## Objetivos
 - Creacion de puentes de red para las distintas MV, pfsense y poder dividir las redes
-- Subir ISO de pfsense y crear MV
-
-
+- Crear la máquina virtual de pfSense en Proxmox.
+- Configurar interfaces WAN y LAN/trunk.
 ## Paso 1: Creacion de puente de red
 Dentro de nuestra GUI, debemos seleccionar nuestro nodo (lexcorp) vamos al apartado **Network** 
 Ahi se nos mostrara los adaptadores de red, que en el apartado pasado contabamos con eth0 en DHCP
@@ -13,7 +12,7 @@ y eth1 estatico
 ![Adaptadores de red ](img/1-Adaptadores_red.png)
 Dentro de network elegimos la opcion Linux Bridge para crear un nuevo puente en total seran 2, el segundo sera con el cual crearemos las VLANS.
 
-Eligiremos el adaptador eth0
+Eligiremos el adaptador eth0, ete funciona como adaptador que conecta bridge con el WAN
 ![Puentes ](img/2-Creacion_puentes1.png)
 Editamos el archivo interfaces cambiando el adaptador vmbr0 por DHCP, guardamos los cambios.
 ![Confirmacion ](img/4-Interfaces.png)
@@ -57,7 +56,7 @@ Nos quedar asi
 Damos finish para terminar el proceso y del lado izquierdo debajo del nodo estara nuestra maquina virtual
 
 ![red ](img/9-final.png)
-
+Posteriormente añadiremos una segunda tarjeta de red
 ## Paso 3: Instalacion pfsense
 Seleccionaremos la mv recien creada, damos play para que arranque.
 Nos mostrara un mensaje de copyright, simplemente le daremos enter para aceptar.
@@ -90,7 +89,7 @@ configurar las interfaces que antes añadimos
 
 ![WAN](img/13-Anadir_interfaces.png) 
 
-Nos preguntara si se configuraran VLAN en este momento, no es necesario daremos que no ya que usamos puentes de Red.
+Nos preguntara si se configuraran VLAN en este momento, no es necesario posteriormente desde la interfaz web configuraremos las VLANS con vtnet1 como interfaz padre
 Despues nos mostrara las opciones que tenemos de interfaces. Debemos elegir una como WAN, que seria la opcion 1 vtnet0 que anteriormente configuramos con DHCP para que nos diera salida a internet.
 A continuacion nos pedira una como LAN, elegiremos la vtnet1
 
@@ -116,7 +115,7 @@ ip a
 Nos arrojara el nombre y la configuracion actual, pasamos a la siguiente ruta
 
 ``
-sudo nano /etc/networking/interfaces
+sudo nano /etc/network/interfaces
 ``
 
 Dentro colocamos la direccion ip que este dentro del rango de la interfaz y el gatway que seria:
