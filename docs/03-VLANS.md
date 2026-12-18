@@ -25,11 +25,16 @@ En descripcion sera el nombre. Las VLANS quedaran asi:
 
 ![Confirmacion ](img/VLANS.png)
 
-10 DMZsera utilizada para nuestro DMZ exponiendo solo los puertos necesarios para nginx
+10 DMZ sera utilizada para nuestro DMZ exponiendo solo los puertos necesarios para nginx
+
 20 BACKENDmanejara nuestra BD en mariadb y Apache al tener un proxy inverso con el nginx antes mencionado
+
 30 SECURITY sera nuestro SOC donde estara wazuh y zeek
+
 40 CLIENTS sera usado para clientes
+
 50 ATTACK para ataque con un kali linux
+
 60 INFRA colocaremos Technitium para manejar el DNS 
 
 ## Paso 2: Configuracion VLANS
