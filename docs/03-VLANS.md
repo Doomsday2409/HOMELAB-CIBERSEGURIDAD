@@ -14,7 +14,8 @@ Detntro de pfsense elegimos el apartado Interfaces, Assigments y VLANS
 Ahi nos da la opcion de añadir.
 Nos mostrara un apartado como este:
 
-CONFIGURACION_VLAN
+
+![Confirmacion ](img/CONFIGURACION_VLAN.png)
 
 Como mencionamos antes la interfaz padre debe de ser LAN
 El tipo de etiqueta elegimos C-tag al tener que segmentar trafico interno de nuestro servidor
@@ -22,7 +23,7 @@ En etiqueta usaremos de 10 en 10 hasta 60.
 Todos tendran una prioridad de 0
 En descripcion sera el nombre. Las VLANS quedaran asi:
 
-VLANS
+![Confirmacion ](img/VLANS.png)
 
 10 DMZsera utilizada para nuestro DMZ exponiendo solo los puertos necesarios para nginx
 20 BACKENDmanejara nuestra BD en mariadb y Apache al tener un proxy inverso con el nginx antes mencionado
@@ -37,7 +38,7 @@ Una vez creadas las VLAN haremos la configuracion inicial.
 Seleccionamos Interfaces y elegimos la vnet correspondiente.
 Marcamos la casilla enable para activarla.
 
-CONFIGURACION_VLANS2
+![Confirmacion ](img/CONFIGURACION_VLAN2.png)
 
 En descripcion colocamos su nombre.
 La IP sera estatica, lo distribuiremos asi:
@@ -69,7 +70,7 @@ En este punto debemos seleccionar enable para activar el DHCP y mas abajo viene 
 
 Asignaremos de 100 a 200, siendo 10.10.3.100-10.10.3.200 y 10.10.4.100-10.10.4.200 respectivamente quedandonos asi:
 
-DHCP
+![Confirmacion ](img/DHCP.png)
 
 Damos guardar y despues aplicar cambios.
 ## Paso 4: Conectar VLAN
@@ -78,4 +79,4 @@ Ya con las VLANS configuradas debemos conectarlas, dentro de proxmox vamos a nue
 
 Le daremos el mismo numero de etiqueta que en Pfsense y asi quedara
 
-CONECTAR_VLAN
+![Confirmacion ](img/CONECTAR_VLAN.png)
