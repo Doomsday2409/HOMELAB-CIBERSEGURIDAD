@@ -45,4 +45,5 @@ INFRA      10.10.5.1/24
 Lo maneje asi para a la hora de aplicar reglas en el firewall hacer uso de sumarizacion para distribuirlo de forma eficiente 
 
 DMZ, BACKEND,SECURITY,CLIENTS---> 10.10.0.0/22
+
 ATTACK,INFRA--->10.10.4.0/23
