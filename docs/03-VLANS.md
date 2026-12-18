@@ -30,10 +30,14 @@ VLANS
 40 CLIENTS sera usado para clientes
 50 ATTACK para ataque con un kali linux
 60 INFRA colocaremos Technitium para manejar el DNS 
+
 ## Paso 2: Configuracion VLANS
+
 Una vez creadas las VLAN haremos la configuracion inicial.
 Seleccionamos Interfaces y elegimos la vnet correspondiente.
 Marcamos la casilla enable para activarla.
+
+CONFIGURACION_VLANS2
 
 En descripcion colocamos su nombre.
 La IP sera estatica, lo distribuiremos asi:
@@ -54,3 +58,24 @@ Lo maneje asi para a la hora de aplicar reglas en el firewall hacer uso de sumar
 DMZ, BACKEND,SECURITY,CLIENTS---> 10.10.0.0/22
 
 ATTACK,INFRA--->10.10.4.0/23
+
+## Paso 3: DHCP
+
+Algunos de nuestras VLAN las manejaremos por DHCP para facilitar su administracion.
+Debemos  seleccionar el apartado Services y despues DHCP server.
+Ahi nos mostrara todas las interfaces y VLAN que hemos hecho seleccionamos CLIENTS y ATTACK
+
+En este punto debemos seleccionar enable para activar el DHCP y mas abajo viene el apartado "POOL range" para delimitar el rango de DHCP
+
+Asignaremos de 100 a 200, siendo 10.10.3.100-10.10.3.200 y 10.10.4.100-10.10.4.200 respectivamente quedandonos asi:
+
+DHCP
+
+Damos guardar y despues aplicar cambios.
+## Paso 4: Conectar VLAN
+
+Ya con las VLANS configuradas debemos conectarlas, dentro de proxmox vamos a nuestra maquina virtual, elegiremos hardware y dispositivo de red.
+
+Le daremos el mismo numero de etiqueta que en Pfsense y asi quedara
+
+CONECTAR_VLAN
