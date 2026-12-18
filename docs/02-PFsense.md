@@ -1,4 +1,4 @@
-# Instalación de pfSense y segmentación con bridges
+# Instalación de pfSense y segmentación de red mediante
 pfSense es un sistema operativo de red de código abierto basado en FreeBSD, diseñado para funcionar 
 como firewall, enrutador y puerta de enlace de alta seguridad.
 ## Objetivos
