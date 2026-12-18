@@ -33,14 +33,21 @@ VLANS
 ## Paso 2: Configuracion VLANS
 Una vez creadas las VLAN haremos la configuracion inicial.
 Seleccionamos Interfaces y elegimos la vnet correspondiente.
-Marcamos la casilla enable para activarla
-En descripcion colocamos su nombre 
+Marcamos la casilla enable para activarla.
+
+En descripcion colocamos su nombre.
 La IP sera estatica, lo distribuiremos asi:
+
 DMZ        10.10.0.1/24
+
 BACKEND    10.10.1.1/24
+
 SECURITY   10.10.2.1/24
+
 CLIENTS    10.10.3.1/24
+
 ATTACK     10.10.4.1/24
+
 INFRA      10.10.5.1/24
 Lo maneje asi para a la hora de aplicar reglas en el firewall hacer uso de sumarizacion para distribuirlo de forma eficiente 
 
