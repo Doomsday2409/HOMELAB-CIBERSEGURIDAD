@@ -10,7 +10,7 @@ Las VLANS es una forma de dividir una red fisica en varias redes logicas
 ## Paso 1: Creacion de VLANS 
 Como se menciono anteriormente, la creacion de las VLANS sera desde nuestro GUI web.
 En el navegador de la maquina debian que creamos colocamos la IP del LAN.
-Detntro de pfsense elegimos el apartado Interfaces, Assigments y VLANS
+Dentro de pfsense elegimos el apartado Interfaces, Assigments y VLANS
 Ahi nos da la opcion de añadir.
 Nos mostrara un apartado como este:
 
