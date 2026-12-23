@@ -15,8 +15,11 @@ Dentro de nuestra MV administrativa vamos al apartado Firewall, Alias, IP, dentr
 ## PASO 2: PRIMER REGLA
 Pasando a la razon de esta pagina de la documentacion, las reglas.
 Dentro de Pfsense las reglas se leen de Arriba hacia abajo, por ende debemos tener primero las mas especificas e ir descendiendo a las mas generales, adicional Pfsense es firewall stateful o cortafuegos con estado, esto quiere decir que crea un registro en su tabla de estados, rastreando el estado y contexto de las conexiones no de forma individual cada paquete evitandonos la necesidad de crear reglas espejo.
+
 Al entrar al apartado Firewall elegimos Rules y nos mostrara todas las interfaces WAN, LAN y nuestras VLANS, elegimos OPT1 para darle una regla a la primer VLAN.
+
 La regla nos permitira hacer uso de DNS, como proximamente estaremos configurando nuestro DNS con technitium deberemos tener habilitado ese puerto para que al hacer consulas por ejemplo a google, pueda hablar al puerto 53.
+
 Colocamos primero esta regla porque como mencione antes se leen de arriba hacia abajo y en proximas reglas bloqueare el trafico a las redes privdas(RFC1918).
 Una vez seleccionada la VLAN nos mostraran 4 Apartados distintos:
 
