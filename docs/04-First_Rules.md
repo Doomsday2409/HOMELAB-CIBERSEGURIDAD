@@ -13,6 +13,37 @@ Dentro de nuestra MV administrativa vamos al apartado Firewall, Alias, IP, dentr
 ![Confirmacion ](img/1-ALIAS.png)
 
 ## PASO 2: PRIMER REGLA
+Pasando a la razon de esta pagina de la documentacion, las reglas.
+Dentro de Pfsense las reglas se leen de Arriba hacia abajo, por ende debemos tener primero las mas especificas e ir descendiendo a las mas generales, adicional Pfsense es firewall stateful o cortafuegos con estado, esto quiere decir que crea un registro en su tabla de estados, rastreando el estado y contexto de las conexiones no de forma individual cada paquete evitandonos la necesidad de crear reglas espejo.
+Al entrar al apartado Firewall elegimos Rules y nos mostrara todas las interfaces WAN, LAN y nuestras VLANS, elegimos OPT1 para darle una regla a la primer VLAN.
+La regla nos permitira hacer uso de DNS, como proximamente estaremos configurando nuestro DNS con technitium deberemos tener habilitado ese puerto para que al hacer consulas por ejemplo a google, pueda hablar al puerto 53.
+Colocamos primero esta regla porque como mencione antes se leen de arriba hacia abajo y en proximas reglas bloqueare el trafico a las redes privdas(RFC1918).
+Una vez seleccionada la VLAN nos mostraran 4 Apartados distintos:
+
+FIREWALLL RULE
+Nos permite modificar el comportamiento de la regla, como lidiar con el trafico, a que protocolo etc.
+*Action* En esta configuracion tenemos varias opciones, PASS para permitir trafico, BLOCK para bloquear, este suele usarse para cuando hay escaneos externos y bloquearlo de forma silenciosa, y por ultimo reject usado para rechazar inmediatamente.
+Por fines de esta regla asignaremos PASS.
+
+*Disabled* casilla marcable, siendo basicamente el boton de apagado.
+
+*Interface* es la interfaz a la cual le asignaremos esta regla, teniendo de opciones WAN, LAN y nuestras VLAN.
+
+*Address family* Separar segun lo que usemos, sea Ipv4, Ipv6 o ambas, como usamos IPv4 sera la elegida
+
+*Protocol* Lo importante, que sera lo que bloqueemos, existe toda una familia TCP, UDP, TCP/UDP,ICMP entre otros o directamente Any para permitir lo que sea.
+Elegimos TCP/UDP
+
+SOURCE
+La fuente, desde donde saldria el trafico, podemos espeficar desde un host a una red.
+Tomaremos la opcion OPT1 subnet, esta abarcara todo el rango que anteriormente configuramos de la VLAN, 10.10.0.0/24 para definer que desde cualquier maquina dentro de nuestra VLAN
+
+DESTINATION
+Como el caso anterior contamos con varias opciones, en este caso se tomaria OPT1 address, siendo que toda opcion "NOMBRE VLAN address" hace referencia a su respectivo gateway
+Al seleccionar opciones avanzadas nos permitira asignar un puerto, teniendo de opcion el 53(DNS) o de ser necesario uno personalizado
+
+![Confirmacion ](img/2-REGLA_DNS.png)
+(*NOTA:* en opciones extra tenemos la casilla para que los paquetes muestren LOGS, en la imagen se muestra marcada, por fines de no consumir memoria, se debe estar desmarcada)
 
 ## PASO 3: SEGUNDA REGLA
 Esta regla nos permitira hacre troubleshoot. 
