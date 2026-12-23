@@ -114,3 +114,34 @@ EXTRA OPTIONS
 Aqui es de gran interes para nostros los LOG, asi sabremos que ip desde que vlan intento saltar a cual otra.
 
 ![Confirmacion ](img/4-REGLA_AISLAMIENTO.png)
+
+## PASO 5: REGLA INTERNET 
+Esta regla va a permitirnos salida a internet
+
+FIREWALLL RULE
+
+*Action* Estamos permitiendo el trafico hacia internet, seleccionamos PASS
+
+No es necesario marcar Disable
+
+*Interface* OPT1
+
+*Address family* Usaremos IPv4
+
+*Protocol* El protocolo sera any, directamente permitiremos todo
+
+SOURCE
+
+Tomaremos la opcion OPT1 subnet para abarcar la VLAN
+
+DESTINATION
+
+En destination elegimos la opcion any para permitir busqueda de cualquier cosa
+
+EXTRA OPTIONS
+
+Aqui no es necesario marcar log
+
+![Confirmacion ](img/5-REGLA_INTERNET.png)
+
+## PASO 6: CONFIRMACION
