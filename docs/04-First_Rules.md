@@ -12,7 +12,7 @@ Dentro de nuestra MV administrativa vamos al apartado Firewall, Alias, IP, dentr
 
 ![Confirmacion ](img/1-ALIAS.png)
 
-## PASO 2: PRIMERA REGLA
+## PASO 2: REGLA DNS
 Pasando a la razon de esta pagina de la documentacion, las reglas.
 Dentro de Pfsense las reglas se leen de Arriba hacia abajo, por ende debemos tener primero las mas especificas e ir descendiendo a las mas generales, adicional Pfsense es firewall stateful o cortafuegos con estado, esto quiere decir que crea un registro en su tabla de estados, rastreando el estado y contexto de las conexiones no de forma individual cada paquete evitandonos la necesidad de crear reglas espejo.
 
@@ -56,11 +56,10 @@ Esta opcion permite habilitar la creacion de LOGS
 
 (*NOTA:* en opciones extra tenemos la casilla para que los paquetes muestren LOGS, en la imagen se muestra marcada, por fines de no consumir memoria, se debe estar desmarcada)
 
-## PASO 3: SEGUNDA REGLA
+## PASO 3: REGLA PING
 Esta regla nos permitira hacer troubleshoot. 
 Permite que desde cualquier ip dentro de VLAN1 se envie un ping a su gateway 10.10.0.1/24
 FIREWALLL RULE
-
 
 *Action* Al permitir que se de ping a nuestro gateway debemos tener seleccionado PASS
 
@@ -83,7 +82,34 @@ En destination marcaremos igual que en la anterior regla *OPT1 address* para per
 
 EXTRA OPTIONS
 
-En este si nos intereza marcar LOG, para poder hacer una revision exahustiva por cualquier error que se presente.
+En este caso no es vital tener activado el log, podemos usarlo en un inicio para confirmar que funciona el icmp
 
 ![Confirmacion ](img/3-REGLA_PING.png)
 
+## PASO 4: REGLA AISLAMIENTO 
+Esta regla va a dejar 100 hecho el aislamiento por el que creamos las VLAN en primer lugar
+Negara el trafico entre VLANS
+FIREWALLL RULE
+
+*Action* Estamos negando trafico, contamos con dos opciones Reject para rechazar de forma directa y Block bloquear silenciosamente, por buenas practicas en redes internas se usa Reject
+
+No es necesario marcar Disable
+
+*Interface* OPT1
+
+*Address family* Usaremos IPv4
+
+*Protocol* El protocolo sera any, directamente no permitiremos nada
+
+SOURCE
+
+Tomaremos la opcion OPT1 subnet para abarcar la VLAN
+
+DESTINATION
+
+En destination elegimos la opcion *address or alias* para seleccionar el alias que anteriormente creamos "Redes_internas"
+
+EXTRA OPTIONS
+
+Aqui es de gran interes para nostros los LOG, asi sabremos que ip desde que vlan intento saltar a cual otra.
+![Confirmacion ](img/3-REGLA_AISLAMIENTO.png)
