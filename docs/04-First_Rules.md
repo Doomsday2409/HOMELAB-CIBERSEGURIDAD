@@ -7,14 +7,14 @@ Las reglas dentro de un firewall son instrucciones configuradas para bloquear o 
 - Crear alias para manejar las VLANS
 - Establecer reglas de comunicacion
 
-##PASO 1: ALIAS
+## PASO 1: ALIAS
 Dentro de nuestra MV administrativa vamos al apartado Firewall, Alias, IP, dentro de este nos aparecera un apartado para crear un alias con el cual podemos agrupar diferentes rangos de redes, host e incluso URL para manejar las reglas.
 
 ![Confirmacion ](img/1-ALIAS.png)
 
-##PASO 2: PRIMER REGLA
+## PASO 2: PRIMER REGLA
 
-##PASO 3: SEGUNDA REGLA
+## PASO 3: SEGUNDA REGLA
 Esta regla nos permitira hacre troubleshoot. 
 Permite que desde cualquier ip dentro de VLAN1 se envie un ping a su gateway 10.10.0.1/24
 Al mirar la interfaz vemos que el protocolo permitido es ICMP, al seleccionarlo nos aparecen varios tipos, el que nos interesa es echo replay 
