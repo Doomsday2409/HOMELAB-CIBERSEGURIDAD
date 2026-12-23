@@ -1,1 +1,12 @@
+# Primeras reglas de firewall
+
+Las reglas dentro de un firewall son instrucciones configuradas para bloquear o permitir trafico.
+
+
+## Objetivos
+- Crear alias para manejar las VLANS
+- Establecer reglas de comunicacion
+
+##PASO 1: ALIAS
+Dentro de nuestra MV administrativa vamos al apartado Firewall, Alias, IP, dentro de este nos aparecera un apartado para crear un alias con el cual podemos agrupar diferentes rangos de redes, host e incluso URL para manejar las reglas.
 
