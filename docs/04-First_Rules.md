@@ -41,7 +41,7 @@ Elegimos TCP/UDP
 SOURCE
 
 La fuente, desde donde saldria el trafico, podemos espeficar desde un host a una red.
-Tomaremos la opcion OPT1 subnet, esta abarcara todo el rango que anteriormente configuramos de la VLAN, 10.10.0.0/24 para definer que desde cualquier maquina dentro de nuestra VLAN
+Tomaremos la opcion OPT1 subnet, esta abarcara todo el rango que anteriormente configuramos de la VLAN, 10.10.0.0/24 para definer que desde cualquier maquina dentro de nuestra VLAN permita, bloquee o rechace
 
 DESTINATION
 
@@ -59,11 +59,31 @@ Esta opcion permite habilitar la creacion de LOGS
 ## PASO 3: SEGUNDA REGLA
 Esta regla nos permitira hacer troubleshoot. 
 Permite que desde cualquier ip dentro de VLAN1 se envie un ping a su gateway 10.10.0.1/24
-Al mirar la interfaz vemos que el protocolo permitido es ICMP, al seleccionarlo nos aparecen varios tipos, el que nos interesa es echo request.
+FIREWALLL RULE
 
-En fuente de entre todas las opciones, OPT1 subnet nos permite que de entre toda las IP que abarca la VLAN1 se permitira hacia OPT1 address que corresponde a nuestro gateway.
 
-Marcamos la casilla Log para poder revisar los logs ante cualquier falla al hacerle ping a nuestro gateway, guardamos y aplicamos cambios.
+*Action* Al permitir que se de ping a nuestro gateway debemos tener seleccionado PASS
+
+No es necesario marcar Disable
+
+*Interface* Dentro de nuestro ejemplo se marcara en todas OPT1 a futuro cuando se necesite una en particular se especificara
+
+*Address family* Usaremos IPv4, no se maneja IPv6
+
+*Protocol* El protocolo sera ICMP, esto con el fin de permitir que se haga el pinga  gateway, nos mostrara varias opciones
+Especificamos *echo request* para permitir el ping
+
+SOURCE
+
+Tomaremos la opcion OPT1 subnet para abarcar la VLAN
+
+DESTINATION
+
+En destination marcaremos igual que en la anterior regla *OPT1 address* para permitir darle ping a nuestro gateway
+
+EXTRA OPTIONS
+
+En este si nos intereza marcar LOG, para poder hacer una revision exahustiva por cualquier error que se presente.
 
 ![Confirmacion ](img/3-REGLA_PING.png)
 
