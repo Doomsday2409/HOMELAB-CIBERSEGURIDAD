@@ -145,3 +145,5 @@ Aqui no es necesario marcar log
 ![Confirmacion ](img/5-REGLA_INTERNET.png)
 
 ## PASO 6: CONFIRMACION
+Por ultimo dentro de un ubuntu server, el cual en la posterior pagina explicare su configuracion, hacemos ping a google, 8.8.8.8 y a nuestro gateway confirmando respuesta
+![Confirmacion ](img/CONFIRMACION.png)
