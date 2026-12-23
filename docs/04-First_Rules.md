@@ -17,8 +17,10 @@ Dentro de nuestra MV administrativa vamos al apartado Firewall, Alias, IP, dentr
 ## PASO 3: SEGUNDA REGLA
 Esta regla nos permitira hacre troubleshoot. 
 Permite que desde cualquier ip dentro de VLAN1 se envie un ping a su gateway 10.10.0.1/24
-Al mirar la interfaz vemos que el protocolo permitido es ICMP, al seleccionarlo nos aparecen varios tipos, el que nos interesa es echo replay 
-En fuente de entre todas las opciones, OPT1 subnet nos permite que de entre toda las IP que abarca la VLAN1 se permitira hacia OPT1 addres que corresponde a nuestro gateway
+Al mirar la interfaz vemos que el protocolo permitido es ICMP, al seleccionarlo nos aparecen varios tipos, el que nos interesa es echo replay.
+
+En fuente de entre todas las opciones, OPT1 subnet nos permite que de entre toda las IP que abarca la VLAN1 se permitira hacia OPT1 addres que corresponde a nuestro gateway.
+
 Marcamos la casilla Log para poder revisar los logs ante cualquier falla al hacerle ping a nuestro gateway, guardamos y aplicamos cambios.
 
 ![Confirmacion ](img/3-REGLA_PING.png)
