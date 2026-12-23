@@ -12,7 +12,7 @@ Dentro de nuestra MV administrativa vamos al apartado Firewall, Alias, IP, dentr
 
 ![Confirmacion ](img/1-ALIAS.png)
 
-## PASO 2: PRIMER REGLA
+## PASO 2: PRIMERA REGLA
 Pasando a la razon de esta pagina de la documentacion, las reglas.
 Dentro de Pfsense las reglas se leen de Arriba hacia abajo, por ende debemos tener primero las mas especificas e ir descendiendo a las mas generales, adicional Pfsense es firewall stateful o cortafuegos con estado, esto quiere decir que crea un registro en su tabla de estados, rastreando el estado y contexto de las conexiones no de forma individual cada paquete evitandonos la necesidad de crear reglas espejo.
 
@@ -57,11 +57,11 @@ Esta opcion permite habilitar la creacion de LOGS
 (*NOTA:* en opciones extra tenemos la casilla para que los paquetes muestren LOGS, en la imagen se muestra marcada, por fines de no consumir memoria, se debe estar desmarcada)
 
 ## PASO 3: SEGUNDA REGLA
-Esta regla nos permitira hacre troubleshoot. 
+Esta regla nos permitira hacer troubleshoot. 
 Permite que desde cualquier ip dentro de VLAN1 se envie un ping a su gateway 10.10.0.1/24
-Al mirar la interfaz vemos que el protocolo permitido es ICMP, al seleccionarlo nos aparecen varios tipos, el que nos interesa es echo replay.
+Al mirar la interfaz vemos que el protocolo permitido es ICMP, al seleccionarlo nos aparecen varios tipos, el que nos interesa es echo request.
 
-En fuente de entre todas las opciones, OPT1 subnet nos permite que de entre toda las IP que abarca la VLAN1 se permitira hacia OPT1 addres que corresponde a nuestro gateway.
+En fuente de entre todas las opciones, OPT1 subnet nos permite que de entre toda las IP que abarca la VLAN1 se permitira hacia OPT1 address que corresponde a nuestro gateway.
 
 Marcamos la casilla Log para poder revisar los logs ante cualquier falla al hacerle ping a nuestro gateway, guardamos y aplicamos cambios.
 
