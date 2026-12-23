@@ -113,4 +113,4 @@ EXTRA OPTIONS
 
 Aqui es de gran interes para nostros los LOG, asi sabremos que ip desde que vlan intento saltar a cual otra.
 
-![Confirmacion ](img/3-REGLA_AISLAMIENTO.png)
+![Confirmacion ](img/4-REGLA_AISLAMIENTO.png)
