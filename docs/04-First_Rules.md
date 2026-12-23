@@ -24,6 +24,7 @@ Colocamos primero esta regla porque como mencione antes se leen de arriba hacia 
 Una vez seleccionada la VLAN nos mostraran 4 Apartados distintos:
 
 FIREWALLL RULE
+
 Nos permite modificar el comportamiento de la regla, como lidiar con el trafico, a que protocolo etc.
 *Action* En esta configuracion tenemos varias opciones, PASS para permitir trafico, BLOCK para bloquear, este suele usarse para cuando hay escaneos externos y bloquearlo de forma silenciosa, y por ultimo reject usado para rechazar inmediatamente.
 Por fines de esta regla asignaremos PASS.
@@ -38,14 +39,21 @@ Por fines de esta regla asignaremos PASS.
 Elegimos TCP/UDP
 
 SOURCE
+
 La fuente, desde donde saldria el trafico, podemos espeficar desde un host a una red.
 Tomaremos la opcion OPT1 subnet, esta abarcara todo el rango que anteriormente configuramos de la VLAN, 10.10.0.0/24 para definer que desde cualquier maquina dentro de nuestra VLAN
 
 DESTINATION
+
 Como el caso anterior contamos con varias opciones, en este caso se tomaria OPT1 address, siendo que toda opcion "NOMBRE VLAN address" hace referencia a su respectivo gateway
 Al seleccionar opciones avanzadas nos permitira asignar un puerto, teniendo de opcion el 53(DNS) o de ser necesario uno personalizado
 
+EXTRA OPTIONS
+
+Esta opcion permite habilitar la creacion de LOGS
+
 ![Confirmacion ](img/2-REGLA_DNS.png)
+
 (*NOTA:* en opciones extra tenemos la casilla para que los paquetes muestren LOGS, en la imagen se muestra marcada, por fines de no consumir memoria, se debe estar desmarcada)
 
 ## PASO 3: SEGUNDA REGLA
