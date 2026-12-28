@@ -46,7 +46,7 @@ ip a #para confirmar que la ip asignada coincide con la que nos muestra
 ping -c 4 8.8.8.8 #para ver si tenemos respuesta hacia internet
 ````
 ````
-ping -c 4 10.60.20.1 #para confirmar respuesta de gateway que seria la asignada a la interfaz en pfsense documento anterior
+ping -c 4 10.10.0.1 #para confirmar respuesta de gateway que las reglas antes generadas dentro de Pfsense nos permite hacer ping al gateway y a los 8.8.8.8
 ````
 
-![UBUNTU ](img/5-CONFIRMACION_CONFIGURACION.png)
+![UBUNTU ](img/Respuesta_ping.png)
