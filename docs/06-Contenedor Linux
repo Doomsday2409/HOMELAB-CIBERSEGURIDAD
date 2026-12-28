@@ -16,10 +16,10 @@ Ahi seleccionamos CT Templates y nos aparece un menu con una barra de busqueda
 
 Buscamos el contenedor segun la distro que necesitamos, hay muchas oipciones como fedora, rockylinux, centOS etc, nosotros escogemos DEBIAN
 
-*PLANTILLA*
+![UBUNTU ](img/PLANTILLA.png)
 
 Pasamos al boton de "CREATE CT" 
-*BOTON*
+![UBUNTU ](img/BOTON.png)
 
 Desplegara una ventana con diferentes apartados
 
@@ -29,17 +29,34 @@ Terminaria siendo igual a un usuario comun.
 
 Nestening o anindado hace referencia a que proxmox le da permisio al contenedor de crear espacios aislados en si mismo, permitiendo por ejemplo correr docker dentro del LXC.
 Asi quedaria
-CREAR_CONTENEDOR
+![UBUNTU ](img/CREAR_CONTENEDOR.png)
 
 *-PLANTILLA* Muy sencillo, elegir en cual almacenamiento se encuentra la plantilla a usar y la plantilla en si
 
+![UBUNTU ](img/CONTENEDOR_PLANTILLA.png)
+
 *-DISCO* Asignarle una cantidad de almacenamiento 
+
+![UBUNTU ](img/CONTENEDOR_ALMACENAMIENTO.png)
 
 *-CPU* Para asignarles Cores
 
+![UBUNTU ](img/CONTENEDOR_CORE.png)
+
 *-MEMORIA* Asignar cantidad de memoria RAM y SWAP
+
+![UBUNTU ](img/CONTENEDO_RAM.png)
 
 *-RED* Configuramos interfaz de red, tipo de ip, gateway, la etiqueda de VLAN a usar 
 
+![UBUNTU ](img/CONTENEDOR_RED.png)
+
 Al final quedaria asi:
 
+![UBUNTU ](img/CONTENEDOR_FINAL.png)
+
+## Paso 2: VALIDACIONES
+
+Como lo hemos estado llevando acabo con la mv de administracion y nuestro ubuntu server procedemos a confirmar ping a google.com y a nuestro gateway:
+
+![UBUNTU ](img/CONTENEDOR_VALIDACIONES.png)
