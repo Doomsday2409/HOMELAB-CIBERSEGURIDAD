@@ -27,7 +27,7 @@ un punto importante es que nos mostrara el tipo de instalacion:
 ![UBUNTU ](img/2-TIPO_INSTALACION.png)
 
 Elegimos el primer tipo de instalacion al contener todo lo necesario.
-Posterior a eso nos aparecera para configurar la interfaz, colocamos el gateway, ip, la subred y por ahora dejamos como 8.8.8.8 los DNS
+Posterior a eso nos aparecera para configurar la interfaz, colocamos el gateway, ip, la subred todo en base a la VLAN que antes configuramos, y por ahora dejamos como 8.8.8.8 los DNS
 
 ![UBUNTU ](img/RED_UBUNTU.png)
 
