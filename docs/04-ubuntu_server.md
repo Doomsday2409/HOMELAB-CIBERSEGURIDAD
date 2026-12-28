@@ -29,7 +29,7 @@ un punto importante es que nos mostrara el tipo de instalacion:
 Elegimos el primer tipo de instalacion al contener todo lo necesario.
 Posterior a eso nos aparecera para configurar la interfaz, colocamos el gateway, ip, la subred y por ahora dejamos como 8.8.8.8 los DNS
 
-![UBUNTU ](img/3-CONFIGURACION_INTERFAZ.png)
+![UBUNTU ](img/RED_UBUNTU.png)
 
 Lo siguiente es el disco lo dejamos por defecto
 
